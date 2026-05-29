@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Les Prépositions — CPGE Anglais</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#f5f2eb;--bg2:#edeae0;--ink:#1a1814;--ink2:#4a4640;--ink3:#8a8480;
+    --accent:#c8411a;--accent2:#e8631e;--gold:#b8890a;--green:#2a7a4a;
+    --blue:#1a4a8a;--purple:#6a3a8a;--teal:#1a7a6a;--orange:#c87010;
+    --card:#faf8f4;--border:#d8d4ca;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.65}
+
+  nav{background:var(--ink);padding:0 2rem;display:flex;align-items:center;gap:2rem;height:52px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.3)}
+  nav .logo{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--accent2);white-space:nowrap}
+  nav .nav-links{display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+  nav .nav-links::-webkit-scrollbar{display:none}
+  nav a.nav-link{color:#c8c4bc;text-decoration:none;font-size:.78rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:0 .85rem;height:52px;display:flex;align-items:center;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap}
+  nav a.nav-link:hover{color:#fff;border-bottom-color:var(--accent2)}
+  nav a.nav-link.active{color:var(--accent2);border-bottom-color:var(--accent2)}
+
+  .hero{background:var(--ink);color:#f5f2eb;padding:4rem 2rem 3rem;text-align:center;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(200,65,26,.04) 40px,rgba(200,65,26,.04) 41px)}
+  .hero h1{font-family:'DM Serif Display',serif;font-size:clamp(2rem,5vw,3.2rem);margin-bottom:.5rem;position:relative}
+  .hero h1 em{font-style:italic;color:var(--accent2)}
+  .hero p{max-width:650px;margin:0 auto;color:#a8a49c;font-size:.95rem;position:relative}
+  .hero .tag{display:inline-block;background:var(--accent);color:#fff;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .7rem;border-radius:2px;margin-bottom:1rem;position:relative}
+
+  .progress-bar{background:var(--bg2);padding:1rem 2rem;display:flex;align-items:center;gap:1rem;border-bottom:1px solid var(--border);font-size:.8rem;color:var(--ink3)}
+  .progress-track{flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+  .progress-fill{height:100%;background:var(--accent);border-radius:3px;transition:width .5s ease;width:0%}
+  .progress-label{font-weight:600;color:var(--accent);min-width:3rem;text-align:right}
+
+  .container{max-width:940px;margin:0 auto;padding:2.5rem 1.5rem 4rem}
+
+  .module-tabs{display:flex;gap:.5rem;margin-bottom:2rem;flex-wrap:wrap}
+  .module-tab{padding:.5rem 1.1rem;border:2px solid var(--border);background:var(--card);border-radius:4px;font-size:.81rem;font-weight:600;cursor:pointer;color:var(--ink2);transition:all .2s}
+  .module-tab:hover{border-color:var(--accent);color:var(--accent)}
+  .module-tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .module-panel{display:none}
+  .module-panel.active{display:block;animation:fadeIn .3s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+  .section-header{margin-bottom:1.5rem}
+  .section-header .eyebrow{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.3rem}
+  .section-header h2{font-family:'DM Serif Display',serif;font-size:1.8rem;line-height:1.2}
+  .section-header p{color:var(--ink2);margin-top:.5rem;font-size:.93rem}
+
+  .explain-card{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:6px;padding:1.4rem 1.6rem;margin-bottom:1.2rem}
+  .explain-card.blue{border-left-color:var(--blue)}
+  .explain-card.green{border-left-color:var(--green)}
+  .explain-card.purple{border-left-color:var(--purple)}
+  .explain-card.orange{border-left-color:var(--orange)}
+  .explain-card.teal{border-left-color:var(--teal)}
+  .explain-card h3{font-family:'DM Serif Display',serif;font-size:1.15rem;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem}
+  .num{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.75rem;font-family:'DM Sans',sans-serif;font-weight:700;flex-shrink:0;color:#fff}
+  .num.red{background:var(--accent)}.num.blue{background:var(--blue)}.num.green{background:var(--green)}.num.purple{background:var(--purple)}.num.teal{background:var(--teal)}.num.orange{background:var(--orange)}
+  .explain-card p{color:var(--ink2);font-size:.92rem;margin-top:.4rem}
+  .explain-card .ex{margin-top:.8rem;font-size:.91rem;color:var(--ink2);line-height:1.95}
+  .explain-card .ex em{color:var(--ink3);font-style:italic}
+  .explain-card .ex strong{color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:.87rem}
+
+  /* PREP CARDS — same visual as faux-amis */
+  .prep-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1rem;margin:1.2rem 0 2rem}
+  .prep-card{background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+  .prep-card .pc-head{background:var(--ink);padding:.65rem 1rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+  .prep-card .pc-fr{font-family:'JetBrains Mono',monospace;font-size:.88rem;font-weight:700;color:var(--accent2)}
+  .prep-card .pc-arrow{color:#666;font-size:.8rem;flex-shrink:0}
+  .prep-card .pc-en{font-family:'JetBrains Mono',monospace;font-size:.88rem;font-weight:700;color:#88c8ff}
+  .prep-card .pc-body{padding:.9rem 1rem}
+  .prep-card .pc-danger{background:#fff5f0;border-left:3px solid var(--accent);padding:.5rem .7rem;border-radius:3px;margin-bottom:.6rem;font-size:.82rem;color:#5a1810}
+  .prep-card .pc-danger .dl{font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.2rem}
+  .prep-card .pc-correct{background:#f0fff8;border-left:3px solid var(--green);padding:.5rem .7rem;border-radius:3px;margin-bottom:.6rem;font-size:.82rem;color:#1a4a2a}
+  .prep-card .pc-correct .dl{font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:.2rem}
+  .prep-card .pc-note{font-size:.78rem;color:var(--ink3);font-style:italic;margin-top:.4rem;padding:.4rem .6rem;background:var(--bg2);border-radius:3px}
+  .prep-card em{font-style:italic}
+
+  /* VERB+PREP TABLE */
+  .vp-table{width:100%;border-collapse:collapse;margin:1rem 0 1.8rem;font-size:.83rem}
+  .vp-table th{padding:.65rem .9rem;text-align:left;font-size:.71rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+  .vp-table th:nth-child(1){background:var(--blue);color:#fff;width:28%}
+  .vp-table th:nth-child(2){background:var(--accent);color:#fff;width:20%}
+  .vp-table th:nth-child(3){background:var(--green);color:#fff;width:52%}
+  .vp-table td{padding:.75rem .9rem;border-bottom:1px solid var(--border);vertical-align:middle}
+  .vp-table tr:last-child td{border-bottom:none}
+  .vp-table td:nth-child(1){background:#eef4ff;font-family:'JetBrains Mono',monospace;font-size:.83rem;color:var(--blue);font-weight:600}
+  .vp-table td:nth-child(2){background:#fff5f0;font-family:'JetBrains Mono',monospace;font-size:.83rem;color:var(--accent);font-weight:700;text-align:center}
+  .vp-table td:nth-child(3){background:var(--bg2);font-style:italic;color:var(--ink3);font-size:.83rem;line-height:1.7}
+
+  .tip-box{background:#fffbf0;border:1px solid #e8d080;border-left:4px solid var(--gold);border-radius:6px;padding:1rem 1.3rem;margin:1rem 0 1.5rem;font-size:.88rem;color:#5a4a10;display:flex;gap:.7rem;align-items:flex-start}
+  .warn-box{background:#fff5f0;border:1px solid #f0b090;border-left:4px solid var(--accent);border-radius:6px;padding:1rem 1.3rem;margin:1rem 0 1.5rem;font-size:.88rem;color:#5a2010;display:flex;gap:.7rem}
+  .tip-icon{font-size:1.1rem;flex-shrink:0;margin-top:.1rem}
+
+  h3.synth-title{font-family:'DM Serif Display',serif;font-size:1.2rem;margin:1.5rem 0 .8rem;color:var(--blue)}
+
+  .divider{border:none;border-top:2px solid var(--border);margin:2.5rem 0}
+
+  .exercise-block{background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:2rem}
+  .exercise-header{background:var(--bg2);border-bottom:1px solid var(--border);padding:.9rem 1.4rem;display:flex;align-items:center;gap:.8rem}
+  .exercise-header .step-badge{background:var(--ink);color:#f5f2eb;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .65rem;border-radius:3px}
+  .exercise-header h4{font-size:.9rem;font-weight:600}
+  .exercise-body{padding:1.4rem}
+
+  .quiz-item{margin-bottom:1.4rem;padding-bottom:1.4rem;border-bottom:1px solid var(--border)}
+  .quiz-item:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+  .quiz-item .q-num{font-size:.72rem;font-weight:700;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;margin-bottom:.3rem}
+  .quiz-item .q-text{font-size:.92rem;color:var(--ink);margin-bottom:.5rem;line-height:1.5}
+  .quiz-item .q-hint{font-size:.78rem;color:var(--ink3);font-style:italic;margin-bottom:.6rem}
+
+  .mcq-options{display:flex;flex-direction:column;gap:.4rem;margin-bottom:.5rem}
+  .mcq-opt{display:flex;align-items:center;gap:.6rem;padding:.5rem .9rem;border:2px solid var(--border);border-radius:4px;cursor:pointer;transition:all .2s;font-size:.88rem;color:var(--ink2);background:var(--bg)}
+  .mcq-opt:hover{border-color:var(--accent);color:var(--ink);background:#fff}
+  .mcq-opt.selected{border-color:var(--accent);background:#fff5f2;color:var(--accent)}
+  .mcq-opt.correct{border-color:var(--green);background:#f0fff4;color:var(--green)}
+  .mcq-opt.incorrect{border-color:#c0392b;background:#fff5f5;color:#c0392b}
+
+  .blank-input{font-family:'JetBrains Mono',monospace;font-size:.88rem;border:2px solid var(--border);background:var(--bg);border-radius:4px;padding:.3rem .6rem;min-width:120px;color:var(--ink);outline:none;transition:border-color .2s}
+  .blank-input:focus{border-color:var(--accent)}
+  .blank-input.correct{border-color:var(--green);background:#f0fff4}
+  .blank-input.incorrect{border-color:#c0392b;background:#fff5f5}
+
+  .theme-input{width:100%;border:2px solid var(--border);border-radius:4px;padding:.6rem .8rem;font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--ink);background:var(--bg);resize:vertical;min-height:52px;outline:none;transition:border-color .2s;line-height:1.5}
+  .theme-input:focus{border-color:var(--accent)}
+
+  .feedback{margin-top:.5rem;font-size:.82rem;padding:.4rem .8rem;border-radius:4px;display:none}
+  .feedback.show{display:block}
+  .feedback.ok{background:#f0fff4;color:#2a7a4a;border-left:3px solid var(--green)}
+  .feedback.ko{background:#fff5f5;color:#c0392b;border-left:3px solid #c0392b}
+  .feedback .al{font-weight:600}
+
+  .btn{display:inline-flex;align-items:center;gap:.4rem;padding:.55rem 1.3rem;border-radius:4px;font-size:.84rem;font-weight:600;cursor:pointer;border:none;transition:all .2s}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent2)}
+  .btn-ghost{background:transparent;border:2px solid var(--border);color:var(--ink2)}
+  .btn-ghost:hover{border-color:var(--ink2);color:var(--ink)}
+  .btn-group{display:flex;gap:.6rem;margin-top:1rem;flex-wrap:wrap}
+
+  .score-block{text-align:center;padding:1.5rem;border-top:1px solid var(--border);display:none}
+  .score-block.show{display:block}
+  .score-number{font-family:'DM Serif Display',serif;font-size:3rem;color:var(--accent);line-height:1}
+  .score-label{font-size:.85rem;color:var(--ink3);margin-top:.3rem}
+  .score-msg{font-size:.92rem;font-weight:600;margin-top:.5rem}
+
+  .module-nav{display:flex;justify-content:space-between;margin-top:2.5rem;gap:1rem}
+
+  @media(max-width:600px){.container{padding:1.5rem 1rem 3rem}.hero{padding:2.5rem 1.2rem 2rem}.prep-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">CPGE Anglais</div>
+  <div class="nav-links">
+    <a href="#" class="nav-link active" onclick="showMod('temps',this)">Temps & Lieu</a>
+    <a href="#" class="nav-link" onclick="showMod('verbes',this)">Verbes + Prép.</a>
+    <a href="#" class="nav-link" onclick="showMod('adjectifs',this)">Adj. + Prép.</a>
+    <a href="#" class="nav-link" onclick="showMod('pratique',this)">Pratique</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="tag">Points de friction français / anglais</div>
+  <h1>Les <em>Prépositions</em></h1>
+  <p>On ne traduit pas les prépositions. On les apprend — verbe par verbe, adjectif par adjectif. Calquer le français produit des erreurs systématiques, souvent invisibles à l'œil non averti.</p>
+</div>
+
+<div class="progress-bar">
+  <span>Progression globale</span>
+  <div class="progress-track"><div class="progress-fill" id="globalProgress"></div></div>
+  <span class="progress-label" id="progressLabel">0%</span>
+</div>
+
+<div class="container">
+
+  <div class="module-tabs">
+    <button class="module-tab active" onclick="showMod('temps',this)">① Temps & Lieu</button>
+    <button class="module-tab" onclick="showMod('verbes',this)">② Verbes + Prép.</button>
+    <button class="module-tab" onclick="showMod('adjectifs',this)">③ Adj. + Prép.</button>
+    <button class="module-tab" onclick="showMod('pratique',this)">④ Pratique</button>
+  </div>
+
+  <!-- ═══ MODULE 1 — TEMPS & LIEU ══════════════════════════ -->
+  <div id="mod-temps" class="module-panel active">
+    <div class="section-header">
+      <div class="eyebrow">Module 1 — Le point de départ</div>
+      <h2>Prépositions de temps et de lieu</h2>
+      <p>Les prépositions de temps et de lieu sont les premières sources d'erreur par calque. La logique anglaise n'est pas celle du français — elle s'apprend.</p>
+    </div>
+
+    <div class="explain-card">
+      <h3><span class="num red">!</span> Pourquoi on se trompe</h3>
+      <p>Le français utilise souvent « à », « en », « dans » de façon interchangeable pour le temps et le lieu. L'anglais distingue précisément AT / IN / ON selon la taille du repère ou la nature du contexte.</p>
+      <div class="ex">
+        ❌ <em>I'll see you in Monday.</em><br>
+        ❌ <em>She lives at France.</em><br>
+        ❌ <em>We met on the evening.</em>
+      </div>
+    </div>
+
+    <div class="explain-card blue">
+      <h3><span class="num blue">1</span> AT / IN / ON pour le temps</h3>
+      <div class="ex">
+        <strong>AT</strong> → heure précise, moment ponctuel, certaines expressions<br>
+        <em>at 8 o'clock / at noon / at midnight / at the weekend (BE) / at Christmas / at the moment</em><br><br>
+        <strong>IN</strong> → période longue : mois, saison, année, siècle, partie de la journée<br>
+        <em>in January / in summer / in 2024 / in the 21st century / in the morning / in the future</em><br><br>
+        <strong>ON</strong> → jour précis, date, occasion spécifique<br>
+        <em>on Monday / on 14 July / on my birthday / on Christmas Day / on the weekend (AE)</em>
+      </div>
+    </div>
+
+    <div class="explain-card green">
+      <h3><span class="num green">2</span> AT / IN / ON pour le lieu</h3>
+      <div class="ex">
+        <strong>AT</strong> → point précis, adresse, lieu fonctionnel<br>
+        <em>at the bus stop / at school / at home / at 10 Downing Street / at the top</em><br><br>
+        <strong>IN</strong> → espace fermé ou délimité, pays, ville, région<br>
+        <em>in the room / in France / in Paris / in the box / in the north</em><br><br>
+        <strong>ON</strong> → surface, ligne, axe<br>
+        <em>on the table / on the wall / on the coast / on the left / on the second floor</em>
+      </div>
+    </div>
+
+    <div class="prep-grid">
+
+      <div class="prep-card">
+        <div class="pc-head"><span class="pc-fr">en + année / mois</span><span class="pc-arrow">≠</span><span class="pc-en">in</span></div>
+        <div class="pc-body">
+          <div class="pc-danger"><div class="dl">❌ Calque</div><em>She was born on 1990.</em></div>
+          <div class="pc-correct"><div class="dl">✅ Correct</div><em>She was born in 1990. / in January / in summer.</em></div>
+          <div class="pc-note">in + année, mois, saison, partie de la journée</div>
+        </div>
+      </div>
+
+      <div class="prep-card">
+        <div class="pc-head"><span class="pc-fr">dans + durée</span><span class="pc-arrow">→</span><span class="pc-en">in vs within</span></div>
+        <div class="pc-body">
+          <div class="pc-danger"><div class="dl">⚠️ Nuance</div><em>I'll be back in an hour.</em> = dans une heure (futur)<br><em>I finished within an hour.</em> = en moins d'une heure</div>
+          <div class="pc-correct"><div class="dl">✅ Correct</div><em>in = dans (futur) | within = en moins de, dans les limites de</em></div>
+          <div class="pc-note">in = projection future | within = limite de temps</div>
+        </div>
+      </div>
+
+      <div class="prep-card">
+        <div class="pc-head"><span class="pc-fr">depuis</span><span class="pc-arrow">→</span><span class="pc-en">since vs for</span></div>
+        <div class="pc-body">
+          <div class="pc-danger"><div class="dl">❌ Calque</div><em>I have lived here since three years.</em></div>
+          <div class="pc-correct"><div class="dl">✅ Correct</div><em>I have lived here for three years. / since 2020.</em></div>
+          <div class="pc-note">since + point de départ | for + durée</div>
+        </div>
+      </div>
+
+      <div class="prep-card">
+        <div class="pc-head"><span class="pc-fr">pendant</span><span class="pc-arrow">→</span><span class="pc-en">during vs for</span></div>
+        <div class="pc-body">
+          <div class="pc-danger"><div class="dl">⚠️ Nuance</div><em>During the meeting vs for two hours.</em></div>
+          <div class="pc-correct"><div class="dl">✅ Correct</div><em>during + nom d'événement | for + durée chiffrée</em></div>
+          <div class="pc-note">during the war / the crisis | for three hours / months</div>
+        </div>
+      </div>
+
+      <div class="prep-card">
+        <div class="pc-head"><span class="pc-fr">à + ville</span><span class="pc-arrow">→</span><span class="pc-en">in</span></div>
+        <div class="pc-body">
+          <div class="pc-danger"><div class="dl">❌ Calque</div><em>She lives at Paris.</em></div>
+          <div class="pc-correct"><div class="dl">✅ Correct</div><em>She lives in Paris. / in London / in Tokyo.</em></div>
+          <div class="pc-note">in + ville, pays, région — toujours (sauf adresse précise)</div>
+        </div>
+      </div>
+
+      <div class="prep-card">
+        <div class="pc-head"><span class="pc-fr">à + institution</span><span class="pc-arrow">→</span><span class="pc-en">at</span></div>
+        <div class="pc-body">
+          <div class="pc-danger"><div class="dl">❌ Calque</div><em>She studies in school / in university.</em></div>
+          <div class="pc-correct"><div class="dl">✅ Correct</div><em>She studies at school. / at university. / at work.</em></div>
+          <div class="pc-note">at school / university / work / home — lieu fonctionnel</div>
+        </div>
+      </div>
+
+      <div class="prep-card">
+        <div class="pc-head"><span class="pc-fr">au bord de</span><span class="pc-arrow">→</span><span class="pc-en">on the coast / by the sea</span></div>
+        <div class="pc-body">
+          <div class="pc-danger"><div class="dl">❌ Calque</div><em>A house at the edge of the sea.</em></div>
+          <div class="pc-correct"><div class="dl">✅ Correct</div><em>A house by the sea. / on the coast. / by the lake.</em></div>
+          <div class="pc-note">by / on the + surface linéaire (mer, route, rivière)</div>
+        </div>
+      </div>
+
+      <div class="prep-card">
+        <div class="pc-head"><span class="pc-fr">le matin / soir</span><span class="pc-arrow">→</span><span class="pc-en">in the morning</span></div>
+        <div class="pc-body">
+          <div class="pc-danger"><div class="dl">❌ Calque</div><em>I work at the morning / on the morning.</em></div>
+          <div class="pc-correct"><div class="dl">✅ Correct</div><em>I work in the morning / in the afternoon / at night.</em></div>
+          <div class="pc-note">in the morning/afternoon/evening — MAIS : at night (exception)</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="tip-box">
+      <span class="tip-icon">💡</span>
+      <div><strong>La règle AT / IN / ON en une image :</strong><br>
+      AT = point 📍 | IN = espace / conteneur 📦 | ON = surface 🗂️<br><br>
+      Pour le temps : AT = moment précis (heure) | IN = période longue | ON = jour<br>
+      Pour le lieu : AT = point fonctionnel | IN = espace délimité | ON = surface / ligne</div>
+    </div>
+
+    <hr class="divider">
+    <div class="section-header"><div class="eyebrow">Exercices · Module 1</div><h2>Let's practise!</h2></div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Formation</span><h4>AT / IN / ON — choisir la bonne préposition</h4></div>
+      <div class="exercise-body">
+        <div id="ex-temps-formation"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="checkFormation('temps')">Vérifier</button>
+          <button class="btn btn-ghost" onclick="resetFormation('temps')">Recommencer</button>
+        </div>
+        <div class="score-block" id="score-temps-formation"></div>
+      </div>
+    </div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Application</span><h4>Compléter avec la bonne préposition</h4></div>
+      <div class="exercise-body">
+        <div id="ex-temps-appli"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="checkAppli('temps')">Vérifier</button>
+          <button class="btn btn-ghost" onclick="resetAppli('temps')">Recommencer</button>
+        </div>
+        <div class="score-block" id="score-temps-appli"></div>
+      </div>
+    </div>
+
+    <div class="module-nav">
+      <span></span>
+      <button class="btn btn-primary" onclick="showMod('verbes',document.querySelectorAll('.module-tab')[1])">Suivant : Verbes + Prép. →</button>
+    </div>
+  </div>
+
+  <!-- ═══ MODULE 2 — VERBES + PRÉPOSITIONS ════════════════ -->
+  <div id="mod-verbes" class="module-panel">
+    <div class="section-header">
+      <div class="eyebrow">Module 2 — Constructions verbales</div>
+      <h2>Les verbes qui changent de préposition</h2>
+      <p>Ce sont les erreurs les plus fréquentes en thème. Le verbe anglais n'utilise pas la même préposition que son équivalent français — ou n'en utilise aucune là où le français en met une.</p>
+    </div>
+
+    <div class="explain-card">
+      <h3><span class="num red">!</span> Le piège central</h3>
+      <p>On traduit la préposition française mot à mot. C'est toujours faux. La préposition fait partie de la construction du verbe — elle se mémorise avec lui, pas séparément.</p>
+      <div class="ex">
+        ❌ <em>She depends of her parents.</em> → <strong>depends on</strong><br>
+        ❌ <em>He is waiting his turn.</em> → <strong>waiting for</strong><br>
+        ❌ <em>She insisted to come.</em> → <strong>insisted on coming</strong>
+      </div>
+    </div>
+
+    <h3 class="synth-title">📋 Verbes + prépositions — les constructions à mémoriser</h3>
+    <table class="vp-table">
+      <tr><th>Construction française</th><th>Prép. EN</th><th>Exemples</th></tr>
+      <tr><td>dépendre de</td><td>on</td><td><em>to depend on / to rely on</em> — She depends on her salary.</td></tr>
+      <tr><td>attendre</td><td>for</td><td><em>to wait for</em> — He waited for two hours. / I'm waiting for the bus.</td></tr>
+      <tr><td>chercher</td><td>for</td><td><em>to look for / to search for</em> — She's looking for a job.</td></tr>
+      <tr><td>s'occuper de</td><td>for / of</td><td><em>to look after / to care for / to deal with</em> — Who will look after the children?</td></tr>
+      <tr><td>ressembler à</td><td>like</td><td><em>to look like</em> — He looks like his father. (pas "looks as")</td></tr>
+      <tr><td>manquer à qqn</td><td>—</td><td><em>to miss sb</em> — I miss you. (pas "you miss to me")</td></tr>
+      <tr><td>insister pour / à</td><td>on + V-ing</td><td><em>to insist on doing</em> — She insisted on coming. (jamais "insist to")</td></tr>
+      <tr><td>penser à</td><td>of / about</td><td><em>to think of / about</em> — I'm thinking about the problem.</td></tr>
+      <tr><td>rêver de</td><td>of / about</td><td><em>to dream of / about</em> — She dreams of becoming a scientist.</td></tr>
+      <tr><td>remercier de / pour</td><td>for</td><td><em>to thank sb for</em> — Thank you for your help.</td></tr>
+      <tr><td>féliciter de / pour</td><td>on</td><td><em>to congratulate sb on</em> — We congratulated her on her success.</td></tr>
+      <tr><td>s'intéresser à</td><td>in</td><td><em>to be interested in / to take an interest in</em> — He's interested in politics.</td></tr>
+      <tr><td>participer à</td><td>in</td><td><em>to participate in / to take part in</em> — She took part in the debate.</td></tr>
+      <tr><td>souffrir de</td><td>from</td><td><em>to suffer from</em> — He suffers from asthma.</td></tr>
+      <tr><td>accuser de</td><td>of</td><td><em>to accuse sb of</em> — They accused him of corruption.</td></tr>
+      <tr><td>blâmer pour</td><td>for</td><td><em>to blame sb for</em> — They blamed the government for the crisis.</td></tr>
+      <tr><td>se plaindre de</td><td>about / of</td><td><em>to complain about / of</em> — She complained about the noise.</td></tr>
+      <tr><td>discuter de</td><td>—</td><td><em>to discuss sth</em> (sans préposition !) — We discussed the issue.</td></tr>
+      <tr><td>approcher de</td><td>—</td><td><em>to approach sth</em> (sans préposition !) — The car approached the crossroads.</td></tr>
+      <tr><td>demander à</td><td>—</td><td><em>to ask sb</em> (sans préposition !) — She asked the teacher a question.</td></tr>
+    </table>
+
+    <div class="warn-box">
+      <span class="tip-icon">⚠️</span>
+      <div><strong>Verbes qui se construisent SANS préposition en anglais</strong> (là où le français en met une) :<br>
+      <em>to discuss sth</em> (discuter de) | <em>to approach sth</em> (approcher de) | <em>to ask sb</em> (demander à)<br>
+      <em>to marry sb</em> (se marier avec) | <em>to enter a room</em> (entrer dans) | <em>to resemble sb</em> (ressembler à)<br><br>
+      ❌ <em>We discussed about the problem.</em> → ✅ <em>We discussed the problem.</em></div>
+    </div>
+
+    <div class="tip-box">
+      <span class="tip-icon">💡</span>
+      <div><strong>TO MISS — la construction inversée :</strong><br>
+      En français : « Tu me manques » = c'est toi qui es le sujet.<br>
+      En anglais : <em>I miss you</em> = c'est moi qui suis le sujet (qui ressens le manque).<br><br>
+      ❌ <em>You miss to me.</em> → ✅ <em>I miss you.</em></div>
+    </div>
+
+    <hr class="divider">
+    <div class="section-header"><div class="eyebrow">Exercices · Module 2</div><h2>Let's practise!</h2></div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Formation</span><h4>Verbes + prépositions — choisir la bonne construction</h4></div>
+      <div class="exercise-body">
+        <div id="ex-verbes-formation"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="checkFormation('verbes')">Vérifier</button>
+          <button class="btn btn-ghost" onclick="resetFormation('verbes')">Recommencer</button>
+        </div>
+        <div class="score-block" id="score-verbes-formation"></div>
+      </div>
+    </div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Application</span><h4>Compléter avec la bonne préposition (ou rien)</h4></div>
+      <div class="exercise-body">
+        <div id="ex-verbes-appli"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="checkAppli('verbes')">Vérifier</button>
+          <button class="btn btn-ghost" onclick="resetAppli('verbes')">Recommencer</button>
+        </div>
+        <div class="score-block" id="score-verbes-appli"></div>
+      </div>
+    </div>
+
+    <div class="module-nav">
+      <button class="btn btn-ghost" onclick="showMod('temps',document.querySelectorAll('.module-tab')[0])">← Temps & Lieu</button>
+      <button class="btn btn-primary" onclick="showMod('adjectifs',document.querySelectorAll('.module-tab')[2])">Suivant : Adj. + Prép. →</button>
+    </div>
+  </div>
+
+  <!-- ═══ MODULE 3 — ADJECTIFS + PRÉPOSITIONS ═══════════════ -->
+  <div id="mod-adjectifs" class="module-panel">
+    <div class="section-header">
+      <div class="eyebrow">Module 3 — Constructions adjectivales</div>
+      <h2>Les adjectifs qui changent de préposition</h2>
+      <p>Mêmes pièges que pour les verbes — les adjectifs anglais ne suivent pas la logique française. Certains prennent une préposition là où le français n'en met pas, et vice versa.</p>
+    </div>
+
+    <h3 class="synth-title">📋 Adjectifs + prépositions — les constructions à mémoriser</h3>
+    <table class="vp-table">
+      <tr><th>Construction française</th><th>Prép. EN</th><th>Exemples</th></tr>
+      <tr><td>être content de / satisfait de</td><td>with</td><td><em>to be satisfied with / pleased with / happy with</em> — She was satisfied with the result.</td></tr>
+      <tr><td>être en colère contre</td><td>with / at</td><td><em>to be angry with sb / angry at sth</em> — He was angry with his colleague.</td></tr>
+      <tr><td>être bon / mauvais en</td><td>at</td><td><em>to be good at / bad at</em> — She is good at maths. (pas "good in")</td></tr>
+      <tr><td>être responsable de</td><td>for</td><td><em>to be responsible for</em> — Who is responsible for this decision?</td></tr>
+      <tr><td>être capable de</td><td>of</td><td><em>to be capable of / able to</em> — He is capable of great things. (pas "capable to")</td></tr>
+      <tr><td>être surpris de</td><td>at / by</td><td><em>to be surprised at / by</em> — She was surprised at the result.</td></tr>
+      <tr><td>être déçu par / de</td><td>with / by / in</td><td><em>to be disappointed with / by / in</em> — He was disappointed with the outcome.</td></tr>
+      <tr><td>être fier de</td><td>of</td><td><em>to be proud of</em> — She was proud of her achievement.</td></tr>
+      <tr><td>être jaloux de</td><td>of</td><td><em>to be jealous of / envious of</em> — He was jealous of his colleague's success.</td></tr>
+      <tr><td>être conscient de</td><td>of</td><td><em>to be aware of / conscious of</em> — We must be aware of the risks.</td></tr>
+      <tr><td>être intéressé par</td><td>in</td><td><em>to be interested in</em> — She is interested in politics.</td></tr>
+      <tr><td>être accro à / dépendant de</td><td>to / on</td><td><em>addicted to / dependent on</em> — He is addicted to social media.</td></tr>
+      <tr><td>être différent de</td><td>from / to</td><td><em>to be different from / to</em> — This is different from what I expected.</td></tr>
+      <tr><td>être typique de</td><td>of</td><td><em>to be typical of</em> — This behaviour is typical of the system.</td></tr>
+      <tr><td>être en faveur de</td><td>in favour of</td><td><em>to be in favour of</em> — The committee is in favour of the reform.</td></tr>
+    </table>
+
+    <div class="prep-grid">
+
+      <div class="prep-card">
+        <div class="pc-head"><span class="pc-fr">bon en / mauvais en</span><span class="pc-arrow">→</span><span class="pc-en">good / bad AT</span></div>
+        <div class="pc-body">
+          <div class="pc-danger"><div class="dl">❌ Calque</div><em>She is good in mathematics.</em></div>
+          <div class="pc-correct"><div class="dl">✅ Correct</div><em>She is good at mathematics. / bad at languages.</em></div>
+          <div class="pc-note">good / bad / skilled / talented + AT (compétence)</div>
+        </div>
+      </div>
+
+      <div class="prep-card">
+        <div class="pc-head"><span class="pc-fr">capable de + inf.</span><span class="pc-arrow">→</span><span class="pc-en">capable OF + V-ing</span></div>
+        <div class="pc-body">
+          <div class="pc-danger"><div class="dl">❌ Calque</div><em>He is capable to do anything.</em></div>
+          <div class="pc-correct"><div class="dl">✅ Correct</div><em>He is capable of doing anything. / He is able to do anything.</em></div>
+          <div class="pc-note">capable of + V-ing | able to + BV — deux structures différentes</div>
+        </div>
+      </div>
+
+      <div class="prep-card">
+        <div class="pc-head"><span class="pc-fr">en colère contre</span><span class="pc-arrow">→</span><span class="pc-en">angry WITH / AT</span></div>
+        <div class="pc-body">
+          <div class="pc-danger"><div class="dl">❌ Calque</div><em>She was angry against him.</em></div>
+          <div class="pc-correct"><div class="dl">✅ Correct</div><em>She was angry with him. / angry at the situation.</em></div>
+          <div class="pc-note">angry with sb | angry at sth (pas angry against)</div>
+        </div>
+      </div>
+
+      <div class="prep-card">
+        <div class="pc-head"><span class="pc-fr">différent de</span><span class="pc-arrow">→</span><span class="pc-en">different FROM / TO</span></div>
+        <div class="pc-body">
+          <div class="pc-danger"><div class="dl">❌ Calque</div><em>This is different than what I expected.</em> (AE seulement)<br><em>This is different of my experience.</em></div>
+          <div class="pc-correct"><div class="dl">✅ Correct</div><em>This is different from / to what I expected.</em></div>
+          <div class="pc-note">different from (BE standard) | different to (BE courant) | different than (AE)</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="tip-box">
+      <span class="tip-icon">💡</span>
+      <div><strong>La liste des adjectifs + OF :</strong><br>
+      Beaucoup d'adjectifs exprimant un sentiment, une qualité ou une conscience prennent OF :<br>
+      <em>aware <strong>of</strong> / proud <strong>of</strong> / ashamed <strong>of</strong> / capable <strong>of</strong> / fond <strong>of</strong> / jealous <strong>of</strong> / typical <strong>of</strong> / guilty <strong>of</strong> / afraid <strong>of</strong></em><br><br>
+      Retenir cette famille permet de deviner les prépositions des adjectifs voisins.</div>
+    </div>
+
+    <hr class="divider">
+    <div class="section-header"><div class="eyebrow">Exercices · Module 3</div><h2>Let's practise!</h2></div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Formation</span><h4>Adjectifs + prépositions — choisir la bonne construction</h4></div>
+      <div class="exercise-body">
+        <div id="ex-adjectifs-formation"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="checkFormation('adjectifs')">Vérifier</button>
+          <button class="btn btn-ghost" onclick="resetFormation('adjectifs')">Recommencer</button>
+        </div>
+        <div class="score-block" id="score-adjectifs-formation"></div>
+      </div>
+    </div>
+
+    <div class="module-nav">
+      <button class="btn btn-ghost" onclick="showMod('verbes',document.querySelectorAll('.module-tab')[1])">← Verbes + Prép.</button>
+      <button class="btn btn-primary" onclick="showMod('pratique',document.querySelectorAll('.module-tab')[3])">Suivant : Pratique →</button>
+    </div>
+  </div>
+
+  <!-- ═══ MODULE 4 — PRATIQUE ═══════════════════════════════ -->
+  <div id="mod-pratique" class="module-panel">
+    <div class="section-header">
+      <div class="eyebrow">Module 4 — Let's practise!</div>
+      <h2>Prépositions en contexte — sans filets</h2>
+    </div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Application</span><h4>Corriger la préposition dans la phrase</h4></div>
+      <div class="exercise-body">
+        <div id="ex-prat-appli"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="checkAppli('prat')">Vérifier</button>
+          <button class="btn btn-ghost" onclick="resetAppli('prat')">Recommencer</button>
+        </div>
+        <div class="score-block" id="score-prat-appli"></div>
+      </div>
+    </div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Thème grammatical</span><h4>Traduire sans calquer les prépositions</h4></div>
+      <div class="exercise-body">
+        <div id="ex-prat-theme"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="revealTheme('prat')">Voir les corrections</button>
+          <button class="btn btn-ghost" onclick="resetTheme('prat')">Recommencer</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="module-nav">
+      <button class="btn btn-ghost" onclick="showMod('adjectifs',document.querySelectorAll('.module-tab')[2])">← Adj. + Prép.</button>
+      <span></span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const DATA = {
+  temps: {
+    formation: [
+      {q:"___ Monday morning, she had an important meeting.",opts:["At","In","On","During"],ans:2},
+      {q:"She was born ___ 1995.",opts:["at","on","in","during"],ans:2},
+      {q:"I'll see you ___ the weekend. (British English)",opts:["in","on","at","during"],ans:2},
+      {q:"She studies ___ university.",opts:["in","on","at","by"],ans:2},
+      {q:"She lives ___ Paris.",opts:["at","on","by","in"],ans:3},
+      {q:"The book is ___ the table.",opts:["in","at","on","by"],ans:2},
+      {q:"I work ___ the morning. (partie de la journée)",opts:["at","on","in","by"],ans:2},
+      {q:"I have lived here ___ three years. (durée)",opts:["since","during","for","within"],ans:2},
+    ],
+    appli: [
+      {fr:"She arrived ___ midnight after a long journey.",hint:"AT + moment précis",ans:"at",accept:["at"]},
+      {fr:"The conference takes place ___ July.",hint:"IN + mois",ans:"in",accept:["in"]},
+      {fr:"They met ___ a Tuesday afternoon in 2019.",hint:"ON + jour précis",ans:"on",accept:["on"]},
+      {fr:"He has been waiting ___ two hours.",hint:"FOR + durée",ans:"for",accept:["for"]},
+      {fr:"She has been living there ___ 2015.",hint:"SINCE + point de départ",ans:"since",accept:["since"]},
+      {fr:"I'll be ready ___ ten minutes.",hint:"IN + durée future (dans)",ans:"in",accept:["in"]},
+      {fr:"We discussed the problem ___ the meeting.",hint:"DURING + nom d'événement",ans:"during",accept:["during"]},
+      {fr:"The house is ___ the coast, near a small village.",hint:"ON the coast — surface linéaire",ans:"on",accept:["on"]},
+    ]
+  },
+  verbes: {
+    formation: [
+      {q:"She depends ___ her salary to pay the rent.",opts:["of","from","on","about"],ans:2},
+      {q:"He waited ___ the bus for twenty minutes.",opts:["for","to","on","at"],ans:0},
+      {q:"We discussed ___ the problem at length.",opts:["about","of","on","— (no preposition)"],ans:3},
+      {q:"She insisted ___ attending the meeting herself.",opts:["to attend","on attending","for attending","in attending"],ans:1},
+      {q:"They congratulated her ___ her promotion.",opts:["for","about","on","of"],ans:2},
+      {q:"He suffers ___ chronic back pain.",opts:["of","with","from","about"],ans:2},
+      {q:"She is looking ___ a new job in the public sector.",opts:["at","after","for","up"],ans:2},
+      {q:"They accused the minister ___ corruption.",opts:["for","of","about","with"],ans:1},
+    ],
+    appli: [
+      {fr:"I miss ___ my family when I'm abroad.",hint:"to miss = pas de préposition !",ans:"— (no preposition)",accept:["no","rien","—","sans"]},
+      {fr:"She blamed the government ___ the rising unemployment.",hint:"to blame sb FOR sth",ans:"for",accept:["for"]},
+      {fr:"He is looking ___ his lost keys.",hint:"to look FOR = chercher",ans:"for",accept:["for"]},
+      {fr:"They took part ___ the international conference.",hint:"to take part IN",ans:"in",accept:["in"]},
+      {fr:"She complained ___ the noise from her neighbours.",hint:"to complain ABOUT / OF",ans:"about",accept:["about","of"]},
+      {fr:"We congratulated them ___ their excellent results.",hint:"to congratulate sb ON",ans:"on",accept:["on"]},
+      {fr:"The car approached ___ the crossroads slowly.",hint:"to approach = pas de préposition",ans:"— (no preposition)",accept:["no","rien","—","sans"]},
+      {fr:"She thinks ___ the consequences before acting.",hint:"to think ABOUT / OF",ans:"about",accept:["about","of"]},
+    ]
+  },
+  adjectifs: {
+    formation: [
+      {q:"She is very good ___ mathematics.",opts:["in","at","for","on"],ans:1},
+      {q:"He is capable ___ great things if he tries.",opts:["to do","of doing","for doing","in doing"],ans:1},
+      {q:"The committee is in favour ___ the reform.",opts:["to","of","for","with"],ans:1},
+      {q:"She was angry ___ her colleague for being late.",opts:["against","at","of","towards"],ans:1},
+      {q:"This approach is typical ___ neoliberal policies.",opts:["for","to","of","about"],ans:2},
+      {q:"He was proud ___ his son's achievements.",opts:["for","about","of","with"],ans:2},
+      {q:"She was disappointed ___ the outcome of the vote.",opts:["of","about","with","at"],ans:2},
+      {q:"This result is different ___ what we expected.",opts:["of","to","than (AE)","from / to"],ans:3},
+    ]
+  },
+  prat: {
+    appli: [
+      {fr:"She depends of her family for financial support. [corriger]",hint:"depend ON (pas de)",ans:"She depends on her family for financial support.",accept:["depends on"]},
+      {fr:"We discussed about climate change for two hours. [corriger]",hint:"discuss = sans préposition",ans:"We discussed climate change for two hours.",accept:["discussed climate"]},
+      {fr:"He is good in languages but bad at maths. [corriger si besoin]",hint:"good AT (pas in)",ans:"He is good at languages but bad at maths.",accept:["good at"]},
+      {fr:"She insisted to join the project from the start. [corriger]",hint:"insist ON + V-ing",ans:"She insisted on joining the project from the start.",accept:["insisted on joining"]},
+      {fr:"I am very interested about this issue. [corriger]",hint:"interested IN (pas about)",ans:"I am very interested in this issue.",accept:["interested in"]},
+      {fr:"They accused the director for mismanagement. [corriger]",hint:"accuse OF (pas for)",ans:"They accused the director of mismanagement.",accept:["accused the director of"]},
+      {fr:"She was born on 1988 in a small town near Lyon. [corriger]",hint:"in + année (pas on)",ans:"She was born in 1988 in a small town near Lyon.",accept:["born in 1988"]},
+      {fr:"He is capable to lead a team of fifty people. [corriger]",hint:"capable OF + V-ing (pas to)",ans:"He is capable of leading a team of fifty people.",accept:["capable of leading"]},
+    ],
+    theme: [
+      {fr:"Elle dépend entièrement de ses parents pour payer son loyer.",ans:"She depends entirely on her parents to pay her rent."},
+      {fr:"Il attend le bus depuis vingt minutes.",ans:"He has been waiting for the bus for twenty minutes."},
+      {fr:"Nous avons discuté du problème pendant la réunion.",ans:"We discussed the problem during the meeting."},
+      {fr:"Le gouvernement est tenu responsable de cette crise.",ans:"The government is held responsible for this crisis."},
+      {fr:"Elle est très douée en mathématiques et en langues.",ans:"She is very good at mathematics and languages."},
+      {fr:"Ils ont félicité le ministre pour son discours.",ans:"They congratulated the minister on his speech."},
+      {fr:"Ce comportement est typique des politiques néolibérales.",ans:"This behaviour is typical of neoliberal policies."},
+      {fr:"Il se plaint constamment du bruit de ses voisins.",ans:"He constantly complains about the noise from his neighbours."},
+    ]
+  }
+};
+
+function showMod(mod,triggerEl){
+  document.querySelectorAll('.module-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.module-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  document.getElementById('mod-'+mod).classList.add('active');
+  if(triggerEl){
+    if(triggerEl.classList.contains('module-tab')) triggerEl.classList.add('active');
+    else{const idx=['temps','verbes','adjectifs','pratique'].indexOf(mod);document.querySelectorAll('.module-tab')[idx].classList.add('active');triggerEl.classList.add('active')}
+  }
+  return false;
+}
+
+function renderFormation(mod){
+  const c=document.getElementById('ex-'+mod+'-formation');
+  if(!c||c.dataset.rendered) return; c.dataset.rendered='1';
+  c.innerHTML=DATA[mod].formation.map((item,i)=>`
+    <div class="quiz-item"><div class="q-num">Question ${i+1}</div><div class="q-text">${item.q}</div>
+    <div class="mcq-options">${item.opts.map((o,j)=>`<label class="mcq-opt" data-q="${i}" data-opt="${j}" onclick="selectMcq(this)"><span>${o}</span></label>`).join('')}</div>
+    <div class="feedback" id="fb-${mod}-formation-${i}"></div></div>`).join('');
+}
+
+function renderAppli(mod){
+  const c=document.getElementById('ex-'+mod+'-appli');
+  if(!c||c.dataset.rendered) return; c.dataset.rendered='1';
+  const key=mod==='prat'?'prat':mod;
+  c.innerHTML=DATA[key].appli.map((item,i)=>`
+    <div class="quiz-item"><div class="q-num">Phrase ${i+1}</div>
+    <div class="q-text">${item.fr}</div>
+    <div class="q-hint">💭 ${item.hint}</div>
+    <input class="blank-input" id="appli-${mod}-${i}" placeholder="${mod==='prat'?'phrase corrigée…':'préposition…'}" autocomplete="off" spellcheck="false" style="min-width:${mod==='prat'?'300':'100'}px">
+    <div class="feedback" id="fb-${mod}-appli-${i}"></div></div>`).join('');
+}
+
+function renderTheme(mod){
+  const c=document.getElementById('ex-'+mod+'-theme');
+  if(!c||c.dataset.rendered) return; c.dataset.rendered='1';
+  c.innerHTML=DATA[mod].theme.map((item,i)=>`
+    <div class="quiz-item"><div class="q-num">Phrase ${i+1}</div>
+    <div class="q-text" style="font-style:italic;color:var(--ink2)">${item.fr}</div>
+    <textarea class="theme-input" id="theme-${mod}-${i}" placeholder="Ta traduction…" rows="2"></textarea>
+    <div class="feedback" id="fb-${mod}-theme-${i}"></div></div>`).join('');
+}
+
+function selectMcq(el){
+  document.querySelectorAll(`[data-q="${el.dataset.q}"]`).forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function checkFormation(mod){
+  const items=DATA[mod].formation; let correct=0;
+  items.forEach((item,i)=>{
+    const opts=document.querySelectorAll(`[data-q="${i}"]`);
+    const fb=document.getElementById('fb-'+mod+'-formation-'+i);
+    let chosen=null; opts.forEach(o=>{if(o.classList.contains('selected')) chosen=parseInt(o.dataset.opt)});
+    opts.forEach(o=>o.classList.remove('correct','incorrect'));
+    if(chosen===null){fb.className='feedback show ko';fb.innerHTML='Sélectionne une réponse.';return}
+    if(chosen===item.ans){opts[chosen].classList.add('correct');fb.className='feedback show ok';fb.innerHTML='✓ Correct !';correct++}
+    else{opts[chosen].classList.add('incorrect');opts[item.ans].classList.add('correct');fb.className='feedback show ko';fb.innerHTML=`✗ Réponse correcte : <span class="al">${item.opts[item.ans]}</span>`}
+  });
+  showScore('score-'+mod+'-formation',correct,items.length); updateProgress();
+}
+
+function checkAppli(mod){
+  const key=mod==='prat'?'prat':mod;
+  const items=DATA[key].appli; let correct=0;
+  items.forEach((item,i)=>{
+    const input=document.getElementById('appli-'+mod+'-'+i);
+    const fb=document.getElementById('fb-'+mod+'-appli-'+i);
+    const val=input.value.trim().toLowerCase().replace(/['']/g,"'");
+    const ok=item.accept.some(a=>val.includes(a.toLowerCase().replace(/['']/g,"'")));
+    if(ok){input.className='blank-input correct';fb.className='feedback show ok';fb.innerHTML='✓ Correct !';correct++}
+    else{input.className='blank-input incorrect';fb.className='feedback show ko';fb.innerHTML=`✗ Réponse attendue : <span class="al">${item.ans}</span>`}
+  });
+  showScore('score-'+mod+'-appli',correct,items.length); updateProgress();
+}
+
+function revealTheme(mod){
+  DATA[mod].theme.forEach((item,i)=>{
+    const fb=document.getElementById('fb-'+mod+'-theme-'+i);
+    fb.className='feedback show ok';
+    fb.innerHTML=`<span class="al">Correction :</span> ${item.ans}`;
+  });
+}
+
+function resetFormation(mod){const c=document.getElementById('ex-'+mod+'-formation');c.dataset.rendered='';renderFormation(mod);document.getElementById('score-'+mod+'-formation').className='score-block'}
+function resetAppli(mod){const c=document.getElementById('ex-'+mod+'-appli');c.dataset.rendered='';renderAppli(mod);if(document.getElementById('score-'+mod+'-appli'))document.getElementById('score-'+mod+'-appli').className='score-block'}
+function resetTheme(mod){const c=document.getElementById('ex-'+mod+'-theme');c.dataset.rendered='';renderTheme(mod)}
+
+function showScore(id,correct,total){
+  const el=document.getElementById(id);if(!el)return;
+  const pct=Math.round(correct/total*100);
+  const msg=pct>=80?'🎉 Excellent ! Continue comme ça.':pct>=60?'👍 Pas mal ! Revois les erreurs.':'💪 Relis le cours et recommence.';
+  el.className='score-block show';
+  el.innerHTML=`<div class="score-number">${correct}/${total}</div><div class="score-label">${pct}% de bonnes réponses</div><div class="score-msg">${msg}</div>`;
+}
+
+function updateProgress(){
+  const ok=document.querySelectorAll('.feedback.ok').length;
+  const total=8+8+8+8+8+8+8;
+  const pct=Math.min(100,Math.round(ok/total*100));
+  document.getElementById('globalProgress').style.width=pct+'%';
+  document.getElementById('progressLabel').textContent=pct+'%';
+}
+
+window.onload=function(){
+  ['temps','verbes','adjectifs'].forEach(m=>renderFormation(m));
+  renderAppli('temps'); renderAppli('verbes');
+  renderAppli('prat'); renderTheme('prat');
+};
+</script>
+</body>
+</html>
